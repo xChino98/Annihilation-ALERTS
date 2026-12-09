@@ -30,15 +30,6 @@ El mod pide `https://annihilation.qtz.lat/api/annihilation` en un hilo aparte, a
 
 Solo recibe fechas y datos públicos de los eventos; el mod no envía nada tuyo (solo la petición HTTP con su versión como `User-Agent`).
 
-### Cambiar la dirección (opcional)
-Si la web llega a cambiar de dominio, crea `config/annihilation-alerts.json` en tu instancia de Minecraft:
-
-```json
-{ "url": "https://otro-dominio.example/api/annihilation" }
-```
-
-Debe ser `https` (o `http` hacia `localhost`, para pruebas). Si el archivo no existe o no es válido se usa `annihilation.qtz.lat`.
-
 ## Si algún servidor ya tiene `/annihilation`
 Los comandos del cliente tienen prioridad: `/annihilation` abrirá el mod y no llegará al servidor.
 
@@ -65,7 +56,7 @@ Cada proyecto compila `common/` junto con su propio código. **Al subir de versi
 
 Licencia: [GPL-3.0](LICENSE).
 
-Proyecto de fans, sin relación con Wynncraft ni con Mojang. / *Fan project, not affiliated with Wynncraft or Mojang.*
+Proyecto sin relación con Wynncraft ni con Mojang. / *Fan project, not affiliated with Wynncraft or Mojang.*
 
 ## Publicar una versión
 Igual que QTZCore: cada push a `main` compila y publica la release `mod-v<mod_version>` en **Releases** con los dos `.jar` y el texto de `RELEASE.md`.
