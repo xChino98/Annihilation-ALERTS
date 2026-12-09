@@ -9,8 +9,8 @@
 	],
 	"contact": {
 		"homepage": "https://annihilation.qtz.lat",
-		"sources": "https://github.com/xChino98/QTZ-Annihilation",
-		"issues": "https://github.com/xChino98/QTZ-Annihilation/issues"
+		"sources": "https://github.com/xChino98/Annihilation-ALERTS",
+		"issues": "https://github.com/xChino98/Annihilation-ALERTS/issues"
 	},
 	"license": "GPL-3.0-only",
 	"icon": "assets/annihilation_alerts/icon.png",
