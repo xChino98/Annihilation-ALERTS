@@ -31,7 +31,7 @@ El mod pide `https://annihilation.qtz.lat/api/annihilation` en un hilo aparte, a
 Solo recibe fechas y datos públicos de los eventos; el mod no envía nada tuyo (solo la petición HTTP con su versión como `User-Agent`).
 
 ### Cambiar la dirección (opcional)
-Si algún día mueves el panel, crea `config/annihilation-alerts.json` en tu instancia de Minecraft:
+Si la web llega a cambiar de dominio, crea `config/annihilation-alerts.json` en tu instancia de Minecraft:
 
 ```json
 { "url": "https://otro-dominio.example/api/annihilation" }
