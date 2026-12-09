@@ -345,7 +345,7 @@ public final class AnnihilationScreen extends Screen {
 		Datos.Enlaces e = d == null ? null : d.enlaces();
 		urlEnlace[0] = Contexto.SITIO;
 		urlEnlace[1] = e == null ? null : e.discord();
-		urlEnlace[2] = e != null && e.github() != null ? e.github() : "https://github.com/xChino98/QTZ-Annihilation";
+		urlEnlace[2] = e != null && e.github() != null ? e.github() : "https://github.com/xChino98/Annihilation-ALERTS";
 		urlEnlace[3] = e == null ? null : e.cafe();
 		int y = yEnlaces();
 		for (int i = 0; i < botonEnlace.length; i++) {

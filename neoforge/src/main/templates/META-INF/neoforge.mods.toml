@@ -1,6 +1,6 @@
 # Datos del mod para NeoForge (Gradle rellena las variables con los valores de gradle.properties)
 license="${mod_license}"
-issueTrackerURL="https://github.com/xChino98/QTZ-Annihilation/issues"
+issueTrackerURL="https://github.com/xChino98/Annihilation-ALERTS/issues"
 
 [[mods]]
 modId="${mod_id}"

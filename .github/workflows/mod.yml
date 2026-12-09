@@ -1,0 +1,107 @@
+# Compila las dos versiones del mod de Minecraft en cada cambio y deja los .jar como artefactos descargables.
+# En push a main: además crea/actualiza la release "mod-vX.Y.Z" (mod_version de los gradle.properties) con los dos .jar,
+# igual que QTZCore. Para sacar una versión nueva basta con subir mod_version.
+name: mod
+on:
+  push:
+    paths-ignore: ['README.md']
+  pull_request:
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+
+concurrency:
+  group: mod-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fabric:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: fabric
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: annihilation-alerts-fabric
+          path: fabric/build/libs/
+
+  neoforge:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: neoforge
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: annihilation-alerts-neoforge
+          path: neoforge/build/libs/
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [fabric, neoforge]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: download jars
+        uses: actions/download-artifact@v7
+        with:
+          path: jars
+      - name: read version
+        id: version
+        run: |
+          f=$(grep -E '^mod_version=' fabric/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          n=$(grep -E '^mod_version=' neoforge/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [ "$f" != "$n" ]; then
+            echo "::error::mod_version distinto: fabric=$f neoforge=$n (deben ser iguales)"
+            exit 1
+          fi
+          echo "version=$f" >> "$GITHUB_OUTPUT"
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="mod-v$VERSION"
+          files=$(find jars -name '*.jar' ! -name '*-sources.jar' | sort)
+          echo "$files"
+          [ "$(echo "$files" | wc -l)" -eq 2 ] || { echo "::error::Se esperaban 2 .jar"; exit 1; }
+          sed "s/{version}/$VERSION/g" RELEASE.md > notas.md
+          echo >> notas.md; echo "_Compilado automáticamente desde \`main\` (commit $GITHUB_SHA)._" >> notas.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Misma versión: se reemplazan los .jar (como en QTZCore); para una release nueva sube mod_version
+            gh release upload "$tag" $files --clobber
+            gh release edit "$tag" --notes-file notas.md
+          else
+            gh release create "$tag" $files --target "$GITHUB_SHA" --title "Annihilation ALERTS mod $VERSION" --notes-file notas.md --latest
+          fi
