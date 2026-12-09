@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "annihilation_alerts",
+	"version": "${version}",
+	"name": "Annihilation ALERTS",
+	"description": "Escribe /annihilation para ver cuándo es el próximo Prelude to Annihilation de Wynncraft y el historial de eventos, en una pantalla completa dentro del juego. / Type /annihilation to see when the next Prelude to Annihilation of Wynncraft starts, plus the event history, in a full-screen menu.",
+	"authors": [
+		"xChino98"
+	],
+	"contact": {
+		"homepage": "https://annihilation.qtz.lat",
+		"sources": "https://github.com/xChino98/QTZ-Annihilation",
+		"issues": "https://github.com/xChino98/QTZ-Annihilation/issues"
+	},
+	"license": "GPL-3.0-only",
+	"icon": "assets/annihilation_alerts/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.xchino98.annihilation.fabric.AnnihilationFabric"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

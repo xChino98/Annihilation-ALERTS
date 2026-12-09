@@ -1,0 +1,30 @@
+# Datos del mod para NeoForge (Gradle rellena las variables con los valores de gradle.properties)
+license="${mod_license}"
+issueTrackerURL="https://github.com/xChino98/QTZ-Annihilation/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://annihilation.qtz.lat"
+logoFile="assets/annihilation_alerts/icon.png"
+authors="xChino98"
+description='''
+Escribe /annihilation para ver cuándo es el próximo Prelude to Annihilation de Wynncraft y el historial de eventos, en una pantalla completa dentro del juego.
+Type /annihilation to see when the next Prelude to Annihilation of Wynncraft starts, plus the event history, in a full-screen menu.
+'''
+
+# Mod solo de cliente: el servidor no necesita tenerlo
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"
