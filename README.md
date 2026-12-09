@@ -57,8 +57,3 @@ Cada proyecto compila `common/` junto con su propio código. **Al subir de versi
 Licencia: [GPL-3.0](LICENSE).
 
 Proyecto sin relación con Wynncraft ni con Mojang. / *Fan project, not affiliated with Wynncraft or Mojang.*
-
-## Publicar una versión
-Igual que QTZCore: cada push a `main` compila y publica la release `mod-v<mod_version>` en **Releases** con los dos `.jar` y el texto de `RELEASE.md`.
-- Para una versión nueva, sube `mod_version` en `fabric/gradle.properties` y `neoforge/gradle.properties` (el mismo número en los dos). Si no son iguales, falla sin publicar.
-- Si no cambias `mod_version`, se reemplazan los `.jar` de la release de esa versión.
